@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kyrgyzstán">
+<meta name="theme-color" content="#0f110e">
+<meta name="description" content="Packing list — Kyrgyzstán 2025">
+<title>Kyrgyzstán — Packing List</title>
+<link rel="manifest" id="manifest-placeholder">
+
+<!-- PWA icons (inline SVG as data URI) -->
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%230f110e'/%3E%3Ctext x='96' y='130' font-size='100' text-anchor='middle'%3E🎒%3C/text%3E%3C/svg%3E">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f110e;
+    --surface: #181c16;
+    --border: #2a3026;
+    --accent: #8fbe5a;
+    --accent2: #c8a84b;
+    --text: #d4cfc5;
+    --muted: #5a5f52;
+    --warn: #e07a3a;
+    --red: #c0392b;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 0 0 calc(80px + var(--safe-bottom));
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: contain;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.4;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 16px;
+    position: relative; z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: calc(var(--safe-top) + 32px) 0 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+
+  .header-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 12px;
+  }
+
+  .trip-tag {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 10px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 8vw, 58px);
+    font-weight: 900;
+    line-height: 1;
+    color: #f0ebe0;
+    letter-spacing: -0.02em;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .meta {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-top: 8px;
+  }
+
+  /* Progress */
+  .progress-wrap { text-align: right; flex-shrink: 0; }
+
+  .progress-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+
+  .progress-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 8vw, 42px);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .progress-num span { font-size: 14px; color: var(--muted); }
+
+  .progress-bar-outer {
+    width: 120px; height: 3px;
+    background: var(--border);
+    margin: 6px 0 0 auto;
+  }
+
+  .progress-bar-inner {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+
+  /* ── WEATHER NOTE ── */
+  .weather-note {
+    background: #1a1d16;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    padding: 12px 14px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .weather-note strong { color: var(--accent2); }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 36px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .section-icon { font-size: 17px; flex-shrink: 0; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #f0ebe0;
+    letter-spacing: -0.01em;
+    flex: 1;
+  }
+
+  .section-count {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+  }
+
+  .section-chevron {
+    font-size: 12px;
+    color: var(--muted);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+    margin-left: 4px;
+  }
+
+  .section.collapsed .section-chevron { transform: rotate(-90deg); }
+  .section.collapsed .section-body { display: none; }
+
+  /* ── ITEMS GRID ── */
+  .items-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  @media (min-width: 560px) {
+    .items-grid { grid-template-columns: repeat(2, 1fr); gap: 4px; }
+  }
+
+  @media (min-width: 800px) {
+    .items-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px; }
+  }
+
+  /* ── ITEM ── */
+  .item {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    border: 1px solid transparent;
+    transition: border-color 0.15s, background 0.15s;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* bigger touch target on mobile */
+  .item-check-area {
+    display: flex; align-items: flex-start; gap: 10px;
+    flex: 1; cursor: pointer; min-width: 0;
+    padding: 12px 8px 12px 14px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (hover: hover) {
+    .item:hover { border-color: var(--border); background: var(--surface); }
+    .item:hover .delete-btn { opacity: 1; }
+  }
+
+  /* on touch devices always show delete btn */
+  @media (hover: none) {
+    .delete-btn { opacity: 0.35 !important; }
+    .item { border-color: var(--border); }
+  }
+
+  .item.checked { opacity: 0.38; }
+  .item.checked .item-name { text-decoration: line-through; text-decoration-color: var(--muted); }
+
+  .checkbox {
+    width: 18px; height: 18px;
+    border: 1px solid var(--muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    border-radius: 1px;
+  }
+
+  .item.checked .checkbox { background: var(--accent); border-color: var(--accent); }
+
+  .checkmark { display: none; font-size: 11px; color: #0f110e; line-height: 1; font-weight: 700; }
+  .item.checked .checkmark { display: block; }
+
+  .item-name {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.4;
+    flex: 1; min-width: 0;
+    word-break: break-word;
+  }
+
+  .item-note {
+    font-size: 10px;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .tag {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 5px;
+    border-radius: 1px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    align-self: flex-start;
+    white-space: nowrap;
+  }
+
+  .tag-key { background: #1e2d14; color: var(--accent); border: 1px solid #2d4420; }
+  .tag-warn { background: #2d1a0e; color: var(--warn); border: 1px solid #4a2d16; }
+  .tag-custom { background: #1a1a2d; color: #8888cc; border: 1px solid #2a2a44; }
+
+  .delete-btn {
+    width: 44px;
+    background: none;
+    border: none;
+    border-left: 1px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.15s, color 0.15s, background 0.15s;
+    flex-shrink: 0;
+    padding: 0;
+    touch-action: manipulation;
+  }
+
+  .delete-btn:active { background: #2d0e0e; color: var(--red); }
+
+  @media (hover: hover) {
+    .delete-btn:hover { color: var(--red); }
+  }
+
+  /* ── ADD FORM ── */
+  .add-item-row { margin-top: 8px; }
+
+  .add-toggle-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    border: 1px dashed var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    width: 100%;
+    text-align: left;
+    touch-action: manipulation;
+  }
+
+  .add-toggle-btn:active, .add-toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .add-form {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 14px;
+    gap: 10px;
+    flex-direction: column;
+  }
+
+  .add-form.open { display: flex; }
+
+  .add-form-row { display: flex; gap: 8px; flex-direction: column; }
+
+  @media (min-width: 560px) {
+    .add-form-row { flex-direction: row; }
+  }
+
+  .add-input {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px; /* prevents iOS zoom */
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    outline: none;
+    transition: border-color 0.15s;
+    flex: 1;
+    border-radius: 1px;
+    -webkit-appearance: none;
+  }
+
+  .add-input:focus { border-color: var(--accent); }
+  .add-input::placeholder { color: var(--muted); }
+  .add-input.error { border-color: var(--warn) !important; }
+
+  .form-actions {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  }
+
+  .tag-select {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 10px;
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    border-radius: 1px;
+  }
+
+  .btn-confirm {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+    transition: all 0.15s;
+    touch-action: manipulation;
+    border-radius: 1px;
+  }
+
+  .btn-confirm:active, .btn-confirm:hover { background: var(--accent); color: var(--bg); }
+
+  .btn-cancel {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    touch-action: manipulation;
+    border-radius: 1px;
+  }
+
+  .btn-cancel:active, .btn-cancel:hover { border-color: var(--muted); color: var(--text); }
+
+  /* ── FOOTER ── */
+  .footer-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(15,17,14,0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    padding: 12px 16px calc(12px + var(--safe-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    z-index: 100;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    touch-action: manipulation;
+    border-radius: 1px;
+  }
+
+  .btn:active, .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .footer-progress { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+  .footer-progress strong { color: var(--accent); }
+
+  /* install banner */
+  #install-banner {
+    display: none;
+    background: #1a2414;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    font-size: 11px;
+    color: var(--text);
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  #install-banner.visible { display: flex; }
+
+  #install-banner span { flex: 1; line-height: 1.5; }
+
+  .install-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    cursor: pointer;
+    border-radius: 1px;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .dismiss-btn {
+    background: none; border: none;
+    color: var(--muted); cursor: pointer; font-size: 16px; padding: 0 4px;
+  }
+
+  /* item enter animation */
+  @keyframes itemIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .item-new { animation: itemIn 0.2s ease; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="trip-tag">Kyrgyzstán 2025</div>
+        <h1>Packing<br><span>List</span></h1>
+        <div class="meta">18. 8. — 3. 9. &nbsp;·&nbsp; 16 dní &nbsp;·&nbsp; trek + koně + altitude</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label">ZABALENO</div>
+        <div class="progress-num"><span id="checked-count">0</span> <span>/ <span id="total-count">0</span></span></div>
+        <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div id="install-banner">
+    <span>📲 Přidat na plochu — funguje offline jako appka</span>
+    <button class="install-btn" id="install-btn">Přidat</button>
+    <button class="dismiss-btn" id="dismiss-banner">×</button>
+  </div>
+
+  <div class="weather-note">
+    <strong>Počasí srpen:</strong> Ve dne na nižších výškách 25–32 °C, v horách (Ala-Kul, Song-Kul, Pik Lenina) 5–15 °C, v noci klidně pod nulu. Srpen je sice nejsušší měsíc, ale horské odpoledne přinese bouřku nečekaně rychle. <strong>Vrstvení je klíč.</strong>
+  </div>
+
+  <div id="list-container"></div>
+</div>
+
+<div class="footer-bar">
+  <span class="footer-progress">Zabaleno: <strong id="footer-count">0 / 0</strong></span>
+  <button class="btn" onclick="resetAll()">↺ Reset</button>
+  <button class="btn" onclick="checkAll()">✓ Vše</button>
+</div>
+
+<script>
+// ── PWA MANIFEST (injected inline so single-file works) ────────────
+const MANIFEST = {
+  name: "Kyrgyzstán — Packing List",
+  short_name: "Packing KG",
+  description: "Packing list pro Kyrgyzstán 2025",
+  start_url: "./",
+  display: "standalone",
+  background_color: "#0f110e",
+  theme_color: "#0f110e",
+  orientation: "portrait-primary",
+  icons: [
+    { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%230f110e'/%3E%3Ctext x='96' y='130' font-size='100' text-anchor='middle'%3E%F0%9F%8E%92%3C/text%3E%3C/svg%3E", sizes: "192x192", type: "image/svg+xml" },
+    { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%230f110e'/%3E%3Ctext x='256' y='360' font-size='280' text-anchor='middle'%3E%F0%9F%8E%92%3C/text%3E%3C/svg%3E", sizes: "512x512", type: "image/svg+xml" }
+  ]
+};
+
+const blob = new Blob([JSON.stringify(MANIFEST)], {type:'application/json'});
+document.getElementById('manifest-placeholder').href = URL.createObjectURL(blob);
+
+// ── SERVICE WORKER (inline blob) ───────────────────────────────────
+const SW_CODE = `
+const CACHE = 'kyrgyz-packing-v1';
+const ASSETS = [self.location.href.replace('/sw.js','') + '/'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    caches.match(e.request).then(cached => {
+      if (cached) return cached;
+      return fetch(e.request).then(resp => {
+        if (resp && resp.status === 200) {
+          const clone = resp.clone();
+          caches.open(CACHE).then(c => c.put(e.request, clone));
+        }
+        return resp;
+      }).catch(() => cached);
+    })
+  );
+});
+`;
+
+if ('serviceWorker' in navigator) {
+  const swBlob = new Blob([SW_CODE], {type: 'application/javascript'});
+  const swUrl = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swUrl, {scope: './'})
+    .then(() => console.log('[PWA] SW registered'))
+    .catch(e => console.warn('[PWA] SW failed:', e));
+}
+
+// ── INSTALL PROMPT ─────────────────────────────────────────────────
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!localStorage.getItem('install-dismissed')) {
+    document.getElementById('install-banner').classList.add('visible');
+  }
+});
+
+document.getElementById('install-btn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('install-banner').classList.remove('visible');
+});
+
+document.getElementById('dismiss-banner').addEventListener('click', () => {
+  document.getElementById('install-banner').classList.remove('visible');
+  localStorage.setItem('install-dismissed', '1');
+});
+
+// ── DATA ───────────────────────────────────────────────────────────
+const DEFAULT_DATA = [
+  { icon:"🎒", title:"Batohy & tašky", items:[
+    {name:"Batoh 50–65 L",note:"hlavní zavazadlo na celou cestu",key:true},
+    {name:"Denní batoh 20–30 L",note:"na treky a výlety",key:true},
+    {name:"Lehká crossbody taška",note:"do města, na bazar"},
+    {name:"Pláštěnka na batoh",note:"nebo poncho — pro jistotu"},
+    {name:"Suché vaky / dry bags",note:"na spací pytel a elektroniku"},
+  ]},
+  { icon:"👕", title:"Oblečení — základní vrstvy", items:[
+    {name:"Trekingové kalhoty 3×",note:"rychleschnoucí, ideálně zip-off"},
+    {name:"Šortky 2×",note:"jezero + relax dny"},
+    {name:"Merino triko s krátkým rukávem 3×",note:"smrdí méně než syntetika",key:true},
+    {name:"Trekingové tričko syntetické 2×"},
+    {name:"Dlouhé trekingové triko / tenká mikina",note:"večery v táboře"},
+    {name:"Spodní prádlo 5–6×",note:"merino nebo quick-dry"},
+    {name:"Trekingové ponožky 5–6 párů",note:"merino doporučeno",key:true},
+    {name:"Lehké kalhoty / džíny",note:"na Oš a Biškek"},
+    {name:"Tričko na spaní"},
+  ]},
+  { icon:"🧥", title:"Teplé vrstvy", items:[
+    {name:"Fleece nebo softshell bunda",note:"kolem ohně, ráno v horách",key:true},
+    {name:"Péřová vesta nebo lehká péřovka",note:"Song-Kul, Pik Lenina — chladné noci",key:true},
+    {name:"Větrovka / lehká hardshell",note:"déšť + vítr na hřebenech",key:true},
+    {name:"Termoprádlo — triko + kalhoty",note:"pro noci na Song-Kul a Tulpar-Kul"},
+    {name:"Trekingové rukavice tenké"},
+    {name:"Čepice / kulich",note:"pro výšky nad 3500 m"},
+    {name:"Šátek / buff multifunkční",note:"prach, slunce, chlad — všestranný"},
+  ]},
+  { icon:"👟", title:"Boty & obuv", items:[
+    {name:"Trekingové boty nad kotník",note:"nutnost pro Ala-Kul a Saimaluu-Tash",key:true,warn:true},
+    {name:"Lehké tenisky / trail boty",note:"Biškek, Oš, kratší výlety"},
+    {name:"Sandály / žabky",note:"horké prameny, hostel, jezero"},
+    {name:"Gaiters (kamaše) — volitelné",note:"hodí se na mokré travnaté průsmyky"},
+  ]},
+  { icon:"⛺", title:"Spánek & jurtový pobyt", items:[
+    {name:"Spací pytel do -5 °C",note:"Song-Kul + Tulpar-Kul, noci chladné",key:true},
+    {name:"Vnitřní spacák (silk liner)",note:"hygienický bonus v guesthouse"},
+    {name:"Karimatka nafukovací",note:"jenom pokud nespíte na postelích v jurtách"},
+    {name:"Cestovní polštářek — volitelný"},
+  ]},
+  { icon:"🏔️", title:"Vybavení na treky", items:[
+    {name:"Trekingové hole 2×",note:"velmi doporučeno na sjezdy (Ala-Kul, Tor-Bulak)",key:true},
+    {name:"Čelovka + náhradní baterie",key:true},
+    {name:"Sluneční brýle UV400",note:"ve výšce je záření silné",key:true,warn:true},
+    {name:"Sluneční krém SPF 50+",key:true,warn:true},
+    {name:"Rtěnka s UV ochranou"},
+    {name:"Lahev na vodu 1 L (2×)",note:"nebo hydratační vak"},
+    {name:"Filtrace vody — tablety nebo filtr",note:"Sawyer Squeeze nebo Steripen"},
+    {name:"Turistická mapa offline",note:"Maps.cz nebo OsmAnd stáhnout předem"},
+    {name:"Kompas",note:"volitelné, mobil postačí"},
+    {name:"Svítilna záložní malá"},
+  ]},
+  { icon:"💊", title:"Zdraví & lékárnička", items:[
+    {name:"Léky na výškovou nemoc — Diamox",note:"konzultovat s lékařem předem",key:true,warn:true},
+    {name:"Ibuprofen / paracetamol"},
+    {name:"Léky na průjem (Smecta, Imodium)",note:"bazar + kymyz = riziko",warn:true},
+    {name:"Dezinfekce na ruce + dezinfekce na rány"},
+    {name:"Náplasti, elastické obinadlo"},
+    {name:"Repelent 50% DEET",note:"komáři u jezer a nižších výšek"},
+    {name:"Antihistaminika"},
+    {name:"Antibiotika na předpis — volitelné",note:"pro delší expedice doporučeno"},
+    {name:"Osobní léky + kopie receptů"},
+    {name:"EHIC / cestovní pojištění doklady",key:true,warn:true},
+  ]},
+  { icon:"🔌", title:"Elektronika", items:[
+    {name:"Mobilní telefon + nabíječka",key:true},
+    {name:"Powerbank 20 000 mAh",note:"v jurtách není elektřina",key:true},
+    {name:"Fotoaparát (volitelný)"},
+    {name:"Cestovní redukce — typ C/F",note:"Kyrgyzstán používá typ C a F"},
+    {name:"Sluchátka"},
+    {name:"Offline mapy stažené",note:"Maps.cz, OsmAnd nebo Google offline",key:true},
+    {name:"Lokální SIM nebo eSIM",note:"doporučeno koupit na letišti v Biškeku"},
+  ]},
+  { icon:"🪥", title:"Hygiena & toaleta", items:[
+    {name:"Rychloschnoucí ručník (2 velikosti)"},
+    {name:"Biologicky rozložitelné mýdlo",note:"pro treky v přírodě"},
+    {name:"Zubní kartáček + pasta"},
+    {name:"Šampon (solid bar ušetří místo)"},
+    {name:"Deodorant"},
+    {name:"Hygienické potřeby dle pohlaví"},
+    {name:"Toaletní papír + kapesníky",note:"v horách WC neexistuje",warn:true},
+    {name:"Kopačka (WC lopatka) — volitelná"},
+    {name:"Zip-lock sáčky na odpadky"},
+    {name:"Vlhčené ubrousky"},
+  ]},
+  { icon:"📄", title:"Doklady & peníze", items:[
+    {name:"Cestovní pas (platnost min. 6 měs.)",key:true,warn:true},
+    {name:"Kopie pasu (fyzická + v cloudu)",key:true},
+    {name:"Kyrgyzský som — hotovost",note:"v horách karty nefungují",key:true,warn:true},
+    {name:"Visa karta (záloha)"},
+    {name:"Kontakt na průvodce a pojišťovnu"},
+    {name:"Cestovní pojistka (tisk i mobil)",key:true},
+  ]},
+  { icon:"🎁", title:"Drobnosti & bonusy", items:[
+    {name:"Energie tyčinky / ořechy na trek"},
+    {name:"Drobné dárky pro místní / děti",note:"tužky, bonbony — vítány v jurtách"},
+    {name:"Šicí soupravka mini"},
+    {name:"Karabiny 2–3×",note:"na batoh, na sušení oblečení"},
+    {name:"Brašna na láhev"},
+    {name:"Lehký šátek / pareo",note:"mešita v Oši — zakrytí ramen"},
+    {name:"Zápisník a pero"},
+    {name:"Záložní baterie do hodinek nebo GPS"},
+  ]},
+];
+
+// ── STATE ──────────────────────────────────────────────────────────
+function uid() { return Math.random().toString(36).slice(2,9); }
+
+function loadSections() {
+  try {
+    const raw = localStorage.getItem('kyrgyz-v2');
+    if (raw) return JSON.parse(raw);
+  } catch {}
+  return DEFAULT_DATA.map(s => ({
+    ...s,
+    items: s.items.map(it => ({ ...it, uid: uid(), checked: false }))
+  }));
+}
+
+function save() { localStorage.setItem('kyrgyz-v2', JSON.stringify(sections)); }
+
+let sections = loadSections();
+
+// ── RENDER ─────────────────────────────────────────────────────────
+function renderAll() {
+  const c = document.getElementById('list-container');
+  c.innerHTML = '';
+  sections.forEach((sec, si) => c.appendChild(buildSection(sec, si)));
+  updateProgress();
+}
+
+function buildSection(sec, si) {
+  const el = document.createElement('div');
+  el.className = 'section';
+
+  el.innerHTML = `
+    <div class="section-header" id="sh-${si}">
+      <span class="section-icon">${sec.icon}</span>
+      <span class="section-title">${esc(sec.title)}</span>
+      <span class="section-count" id="cnt-${si}">${sec.items.length} položek</span>
+      <span class="section-chevron">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="items-grid" id="grid-${si}"></div>
+      <div class="add-item-row">
+        <button class="add-toggle-btn" id="toggle-${si}">+ Přidat položku</button>
+        <div class="add-form" id="form-${si}">
+          <div class="add-form-row">
+            <input class="add-input" id="inp-name-${si}" placeholder="Název položky…" maxlength="80" autocomplete="off" />
+            <input class="add-input" id="inp-note-${si}" placeholder="Poznámka (volitelné)…" maxlength="120" autocomplete="off" />
+          </div>
+          <div class="form-actions">
+            <select class="tag-select" id="inp-tag-${si}">
+              <option value="">bez štítku</option>
+              <option value="key">key</option>
+              <option value="warn">must</option>
+            </select>
+            <button class="btn-confirm" id="btn-add-${si}">+ Přidat</button>
+            <button class="btn-cancel" id="btn-cancel-${si}">Zrušit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // collapse toggle
+  el.querySelector(`#sh-${si}`).addEventListener('click', () => {
+    el.classList.toggle('collapsed');
+  });
+
+  const grid = el.querySelector(`#grid-${si}`);
+  sec.items.forEach(item => grid.appendChild(buildItem(item, si)));
+
+  el.querySelector(`#toggle-${si}`).addEventListener('click', e => {
+    e.stopPropagation();
+    const f = el.querySelector(`#form-${si}`);
+    const open = f.classList.toggle('open');
+    if (open) setTimeout(() => el.querySelector(`#inp-name-${si}`).focus(), 50);
+  });
+
+  el.querySelector(`#btn-add-${si}`).addEventListener('click', () => addItem(si, el));
+  el.querySelector(`#btn-cancel-${si}`).addEventListener('click', () => {
+    el.querySelector(`#form-${si}`).classList.remove('open');
+  });
+
+  el.querySelector(`#inp-name-${si}`).addEventListener('keydown', e => { if (e.key==='Enter') addItem(si,el); });
+  el.querySelector(`#inp-note-${si}`).addEventListener('keydown', e => { if (e.key==='Enter') addItem(si,el); });
+
+  return el;
+}
+
+function buildItem(item, si) {
+  const div = document.createElement('div');
+  div.className = 'item' + (item.checked ? ' checked' : '');
+  div.dataset.uid = item.uid;
+
+  const tag = item.warn
+    ? '<span class="tag tag-warn">must</span>'
+    : item.key
+      ? '<span class="tag tag-key">key</span>'
+      : item.custom
+        ? '<span class="tag tag-custom">vlastní</span>'
+        : '';
+
+  div.innerHTML = `
+    <div class="item-check-area">
+      <div class="checkbox"><span class="checkmark">✓</span></div>
+      <div class="item-name">
+        ${esc(item.name)}
+        ${item.note ? `<span class="item-note">${esc(item.note)}</span>` : ''}
+      </div>
+      ${tag}
+    </div>
+    <button class="delete-btn" title="Odebrat">×</button>
+  `;
+
+  div.querySelector('.item-check-area').addEventListener('click', () => {
+    item.checked = !item.checked;
+    div.classList.toggle('checked', item.checked);
+    save(); updateProgress();
+  });
+
+  div.querySelector('.delete-btn').addEventListener('click', e => {
+    e.stopPropagation();
+    div.style.transition = 'opacity 0.18s, transform 0.18s';
+    div.style.opacity = '0';
+    div.style.transform = 'translateX(10px)';
+    setTimeout(() => {
+      sections[si].items = sections[si].items.filter(i => i.uid !== item.uid);
+      save(); div.remove();
+      updateCount(si); updateProgress();
+    }, 190);
+  });
+
+  return div;
+}
+
+// ── ACTIONS ────────────────────────────────────────────────────────
+function addItem(si, secEl) {
+  const nameEl = secEl.querySelector(`#inp-name-${si}`);
+  const noteEl = secEl.querySelector(`#inp-note-${si}`);
+  const tagEl  = secEl.querySelector(`#inp-tag-${si}`);
+  const name = nameEl.value.trim();
+  if (!name) {
+    nameEl.classList.add('error');
+    nameEl.focus();
+    setTimeout(() => nameEl.classList.remove('error'), 700);
+    return;
+  }
+  const tagVal = tagEl.value;
+  const newItem = { uid:uid(), name, note:noteEl.value.trim()||undefined,
+    key:tagVal==='key', warn:tagVal==='warn', custom:true, checked:false };
+  sections[si].items.push(newItem);
+  save();
+  const el = buildItem(newItem, si);
+  el.classList.add('item-new');
+  secEl.querySelector(`#grid-${si}`).appendChild(el);
+  updateCount(si); updateProgress();
+  nameEl.value=''; noteEl.value=''; tagEl.value='';
+  secEl.querySelector(`#form-${si}`).classList.remove('open');
+}
+
+function updateCount(si) {
+  const el = document.getElementById(`cnt-${si}`);
+  if (el) el.textContent = `${sections[si].items.length} položek`;
+}
+
+function updateProgress() {
+  let total=0, checked=0;
+  sections.forEach(s => s.items.forEach(i => { total++; if(i.checked) checked++; }));
+  document.getElementById('checked-count').textContent = checked;
+  document.getElementById('total-count').textContent = total;
+  document.getElementById('footer-count').textContent = `${checked} / ${total}`;
+  document.getElementById('progress-bar').style.width = total ? `${checked/total*100}%` : '0%';
+}
+
+function resetAll() {
+  sections.forEach(s => s.items.forEach(i => i.checked=false));
+  save();
+  document.querySelectorAll('.item').forEach(el => el.classList.remove('checked'));
+  updateProgress();
+}
+
+function checkAll() {
+  sections.forEach(s => s.items.forEach(i => i.checked=true));
+  save();
+  document.querySelectorAll('.item').forEach(el => el.classList.add('checked'));
+  updateProgress();
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+renderAll();
+</script>
+</body>
+</html>
